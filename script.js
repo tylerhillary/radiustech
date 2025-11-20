@@ -82,16 +82,34 @@ if (glowButton) {
     });
 }
 
-// Parallax effect for hero screens
+// Parallax effect for hero screens (disabled on mobile)
 const heroVisual = document.querySelector('.hero-visual');
-if (heroVisual) {
-    window.addEventListener('scroll', () => {
-        const offset = window.scrollY * 0.1;
-        heroVisual.style.transform = `translateY(${offset}px)`;
-    });
-}
+const heroScreens = document.querySelector('.hero-screens');
+const heroMotionQuery = window.matchMedia('(max-width: 640px)');
+
+const handleHeroMotion = () => {
+    const disableMotion = heroMotionQuery.matches;
+    const scrollY = window.scrollY;
+
+    if (heroVisual) {
+        if (disableMotion) {
+            heroVisual.style.removeProperty('transform');
+        } else {
+            heroVisual.style.transform = `translateY(${scrollY * 0.1}px)`;
+        }
+    }
+
+    if (heroScreens) {
+        if (disableMotion) {
+            heroScreens.style.removeProperty('transform');
+        } else {
+            heroScreens.style.transform = `translateY(${scrollY * 0.05}px)`;
+        }
+    }
+};
 
 window.addEventListener('scroll', () => {
+    handleHeroMotion();
     if (window.scrollY > 40) {
         siteHeader?.classList.add('shrink');
     } else {
@@ -99,11 +117,13 @@ window.addEventListener('scroll', () => {
     }
 });
 
-const heroScreens = document.querySelector('.hero-screens');
-window.addEventListener('scroll', () => {
-    const offset = window.scrollY * 0.05;
-    heroScreens.style.transform = `translateY(${offset}px)`;
-});
+if (heroMotionQuery.addEventListener) {
+    heroMotionQuery.addEventListener('change', handleHeroMotion);
+} else if (heroMotionQuery.addListener) {
+    heroMotionQuery.addListener(handleHeroMotion);
+}
+
+handleHeroMotion();
 
 const serviceCards = document.querySelectorAll('.service-card');
 serviceCards.forEach(card => {
@@ -115,9 +135,66 @@ serviceCards.forEach(card => {
 
 const contactForm = document.querySelector('.contact-form');
 const formStatus = document.querySelector('.form-status');
+const requiredFields = contactForm ? Array.from(contactForm.querySelectorAll('input[required], textarea[required]')) : [];
+const fieldMessages = {
+    name: 'Please enter your name.',
+    company: 'Please enter your company.',
+    email: 'Enter a valid email address.',
+    message: 'Tell us briefly how we can help.'
+};
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const setFieldError = (field, message = '') => {
+    const errorId = field.getAttribute('aria-describedby');
+    if (!errorId) return;
+    const errorElement = document.getElementById(errorId);
+    if (!errorElement) return;
+
+    if (message) {
+        field.setAttribute('aria-invalid', 'true');
+        errorElement.textContent = message;
+    } else {
+        field.removeAttribute('aria-invalid');
+        errorElement.textContent = '';
+    }
+};
+
+const validateField = field => {
+    const value = field.value.trim();
+    if (!value) {
+        setFieldError(field, fieldMessages[field.name] || 'This field is required.');
+        return false;
+    }
+    if (field.type === 'email' && !emailPattern.test(value)) {
+        setFieldError(field, fieldMessages.email);
+        return false;
+    }
+    setFieldError(field);
+    return true;
+};
+
+requiredFields.forEach(field => {
+    field.addEventListener('blur', () => validateField(field));
+    field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') {
+            validateField(field);
+        }
+    });
+});
 
 contactForm?.addEventListener('submit', async event => {
     event.preventDefault();
+    const isValid = requiredFields.every(field => validateField(field));
+
+    if (!isValid) {
+        formStatus.textContent = 'Please fix the highlighted fields.';
+        formStatus.classList.remove('success');
+        formStatus.classList.add('error');
+        const firstInvalid = requiredFields.find(field => field.getAttribute('aria-invalid') === 'true');
+        firstInvalid?.focus();
+        return;
+    }
+
     formStatus.textContent = 'Submitting…';
     formStatus.classList.remove('success', 'error');
 
@@ -136,6 +213,7 @@ contactForm?.addEventListener('submit', async event => {
             formStatus.textContent = 'Successfully submitted! 💫';
             formStatus.classList.add('success');
             contactForm.reset();
+            requiredFields.forEach(field => setFieldError(field));
         } else {
             throw new Error('Network response was not ok');
         }

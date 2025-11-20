@@ -38,6 +38,32 @@ body {
     color: var(--text);
     line-height: 1.6;
     min-height: 100vh;
+    font-size: 0.95rem;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: 1000;
+    background: #0c0f1c;
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.skip-link:focus,
+.skip-link:active {
+    left: 1rem;
+    top: 1rem;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    box-shadow: 0 10px 25px rgba(12, 15, 28, 0.25);
 }
 
 [data-reveal] {
@@ -68,6 +94,35 @@ a {
 
 .section {
     padding: 5rem 0;
+}
+
+.section-heading h2,
+.section h2 {
+    font-size: clamp(1.75rem, 2.6vw, 2.2rem);
+    line-height: 1.2;
+}
+
+.section h3,
+.plan-card h3,
+.service-card h3,
+.faq-list h3,
+.why-item h3,
+.timeline h3 {
+    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+}
+
+.section-heading {
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+}
+
+.section-heading.centered {
+    text-align: center;
 }
 
 .eyebrow {
@@ -282,7 +337,7 @@ a {
 }
 
 .hero {
-    padding: 6rem 0 4rem;
+    padding: 4.5rem 0 4rem;
     background: linear-gradient(180deg, #fafbff 0%, #f6f7fb 60%, #f6f7fb 100%);
 }
 
@@ -294,7 +349,7 @@ a {
 }
 
 .hero-content h1 {
-    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
     line-height: 1.1;
     margin-bottom: 1rem;
 }
@@ -327,8 +382,8 @@ a {
 
 .hero-stats-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
     padding: 1.25rem;
     border-radius: 20px;
     background: var(--bg-alt);
@@ -534,7 +589,12 @@ a {
 
 .section-heading {
     max-width: 720px;
-    margin-bottom: 2.5rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+}
+
+.section-heading.centered {
+    text-align: center;
 }
 
 .service-grid,
@@ -606,6 +666,37 @@ a {
     margin: 0 0 1rem;
 }
 
+.timeline {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    counter-reset: timeline;
+}
+
+.timeline li {
+    background: var(--bg-card);
+    border: 1px solid var(--stroke);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.timeline span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+}
+
+.timeline h3 {
+    margin: 0.5rem 0;
+}
+
+.timeline p {
+    color: var(--text-muted);
+}
+
 .service-card,
 .work-card,
 .highlight-card,
@@ -619,6 +710,24 @@ a {
     position: relative;
     overflow: hidden;
     transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.service-card,
+.plan-card,
+.work-card,
+.highlight-card,
+.faq-list article,
+.trust-badges div {
+    text-align: left;
+}
+
+.service-grid,
+.engagement-grid,
+.work-grid,
+.highlight-grid,
+.faq-grid,
+.trust-badges {
+    align-items: stretch;
 }
 
 
@@ -706,6 +815,91 @@ a {
     gap: 1.5rem;
 }
 
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.faq-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.faq-list article {
+    border: 1px solid var(--stroke);
+    border-radius: 18px;
+    padding: 1.25rem;
+    background: var(--bg-card);
+}
+
+.faq-list h3 {
+    margin-bottom: 0.35rem;
+}
+
+.faq-list p {
+    color: var(--text-muted);
+}
+
+.resource-card {
+    background: #0c0f1c;
+    color: #fff;
+    border-radius: 26px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    align-items: center;
+}
+
+.resource-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.resource-form label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+}
+
+.resource-form input {
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font: inherit;
+    transition: border 0.2s ease, background 0.2s ease;
+}
+
+.resource-note {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    align-items: start;
+}
+
+.trust-badges {
+    display: grid;
+    gap: 1rem;
+}
+
+.trust-badges div {
+    border: 1px solid var(--stroke);
+    border-radius: 18px;
+    padding: 1.25rem;
+    background: var(--bg-card);
+}
+
+.trust-badges span {
+    font-weight: 700;
+}
+
 .highlight-card.dark {
     background: #0c0f1c;
     color: #fff;
@@ -762,6 +956,53 @@ a {
 .work-card p,
 .why-item p {
     color: var(--text-muted);
+}
+
+.engagement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.plan-card {
+    background: var(--bg-card);
+    border: 1px solid var(--stroke);
+    border-radius: 22px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.plan-card ul {
+    list-style: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.plan-pill {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+}
+
+.plan-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.plan-card.featured {
+    background: #0c0f1c;
+    color: #fff;
+    border-color: transparent;
+}
+
+.plan-card.featured ul li {
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .why-list {
@@ -889,6 +1130,17 @@ a {
     border-color: #fff;
     background: rgba(255, 255, 255, 0.18);
     outline: none;
+}
+
+.contact-form input[aria-invalid="true"],
+.contact-form textarea[aria-invalid="true"] {
+    border-color: #e63946;
+}
+
+.input-error {
+    min-height: 1.1rem;
+    font-size: 0.85rem;
+    color: #e63946;
 }
 
 .site-footer {
